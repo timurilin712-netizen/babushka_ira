@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Как создавался подарок 💌</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body {
+            font-family: 'Georgia', serif;
+            background: linear-gradient(180deg, #fff5f8 0%, #fdf6f0 50%, #fff0f5 100%);
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            padding: 40px 20px;
+            text-align: center;
+        }
+        
+        h2 {
+            font-size: 36px;
+            color: #d81b60;
+            margin-bottom: 40px;
+            font-weight: normal;
+        }
+        
+        .story-paper {
+            background: #fffef9;
+            padding: 50px 40px;
+            border-radius: 10px;
+            box-shadow: 0 10px 40px rgba(0,0,0,0.08);
+            max-width: 700px;
+            line-height: 2;
+            font-size: 18px;
+            text-align: left;
+            position: relative;
+        }
+        
+        .story-paper::before {
+            content: '';
+            position: absolute;
+            top: 0; left: 40px;
+            width: 1px; height: 100%;
+            background: repeating-linear-gradient(
+                to bottom,
+                #ffcdd2,
+                #ffcdd2 1px,
+                transparent 1px,
+                transparent 30px
+            );
+            opacity: 0.5;
+        }
+        
+        .story-paper p {
+            margin-bottom: 25px;
+            text-indent: 30px;
+            color: #5d4037;
+        }
+        
+        .story-paper .highlight {
+            color: #d81b60;
+            font-style: italic;
+        }
+        
+        .signature {
+            text-align: right;
+            margin-top: 40px;
+            font-style: italic;
+            color: #c2185b;
+            font-size: 22px;
+        }
+        
+        .back-btn {
+            margin-top: 40px;
+            background: white;
+            border: 2px solid #f8bbd0;
+            border-radius: 30px;
+            padding: 15px 30px;
+            font-size: 18px;
+            color: #d81b60;
+            cursor: pointer;
+            font-family: 'Georgia', serif;
+            transition: all 0.3s;
+        }
+        
+        .back-btn:hover {
+            background: #fce4ec;
+            transform: scale(1.05);
+        }
+        
+        @media (max-width: 600px) {
+            .story-paper {
+                padding: 30px 20px;
+                font-size: 16px;
+            }
+        }
+    </style>
+</head>
+<body>
+
+<h2>💌 Как создавался этот подарок</h2>
+
+<div class="story-paper">
+    <p><strong>Дорогая бабушка Ира!</strong></p>
+    
+    <p>Я хочу рассказать тебе, как появился этот сайт. Всё началось с мысли: <span class="highlight">«Хочу сделать для бабушки что-то особенное, что она никогда не получала»</span>. Цветы завянут, открытка потеряется, а этот сайт останется с тобой навсегда.</p>
+    
+    <p>Я сел за компьютер и начал придумывать. Хотелось, чтобы здесь было всё самое дорогое: твои фотографии, старые открытки, тёплые слова от всех родных. Чтобы страница была нежной и красивой, как ты.</p>
+    
+    <p>Я очень долго возился с лепестками и словами, которые падают на фоне. Они должны были кружиться, но не отвлекать от главного. Честно говоря, я чуть с ума не сошёл, пока настраивал эту анимацию! Но когда всё получилось, я понял — оно того стоило.</p>
+    
+    <p>Потом появилась идея с таймером и фразой «Подарки». Это чтобы ты закрыла глаза, а мы в этот момент приготовили для тебя настоящий сюрприз в комнате.</p>
+    
+    <p>Каждую деталь я делал с мыслью о тебе: нежные розовые тона, любимая музыка, тёплые слова от каждого члена семьи. Я хотел, чтобы ты почувствовала, как сильно мы тебя любим.</p>
+    
+    <p>Этот сайт — не просто код и картинки. Это признание в любви от всех нас. <span class="highlight">Ты — душа нашей семьи, наш свет и тепло.</span></p>
+    
+    <p>С Днём Рождения, родная! Пусть каждый день приносит тебе столько же радости, сколько ты принесла нам за всю жизнь.</p>
+    
+    <p class="signature">С бесконечной любовью,<br>твой внук Тимур 💕</p>
+</div>
+
+<button class="back-btn" onclick="goBack()">⬅️ Вернуться к открытке</button>
+
+<script>
+function goBack(){
+    window.location.href = 'index.html';
+}
+</script>
+
+</body>
+</html>

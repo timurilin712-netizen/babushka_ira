@@ -1,0 +1,306 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Сюрприз! 🎁</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body {
+            font-family: 'Georgia', serif;
+            background: linear-gradient(180deg, #fff5f8 0%, #fdf6f0 50%, #fff0f5 100%);
+            height: 100vh;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            padding: 20px;
+            overflow: hidden;
+        }
+        
+        .sparkles {
+            position: fixed;
+            top: 0; left: 0;
+            width: 100%; height: 100%;
+            pointer-events: none;
+            z-index: 0;
+        }
+        
+        .sparkle {
+            position: absolute;
+            width: 8px; height: 8px;
+            background: #f8bbd0;
+            border-radius: 50%;
+            animation: sparkle 3s infinite;
+        }
+        
+        @keyframes sparkle {
+            0%, 100% { opacity: 0; transform: scale(0); }
+            50% { opacity: 0.8; transform: scale(1); }
+        }
+        
+        .content {
+            position: relative;
+            z-index: 2;
+            transition: opacity 0.5s;
+        }
+        
+        .content.hidden {
+            opacity: 0;
+            pointer-events: none;
+        }
+        
+        .magic-text {
+            font-size: 42px;
+            color: #d81b60;
+            margin-bottom: 30px;
+            animation: magicPulse 2s infinite;
+        }
+        
+        @keyframes magicPulse {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.05); }
+        }
+        
+        .phrase {
+            font-size: 26px;
+            color: #e91e63;
+            margin-bottom: 30px;
+            letter-spacing: 2px;
+            border: 3px dashed #f8bbd0;
+            padding: 25px 40px;
+            border-radius: 20px;
+            background: rgba(255,255,255,0.6);
+            line-height: 1.8;
+        }
+        
+        .timer {
+            font-size: 50px;
+            color: #d81b60;
+            font-weight: bold;
+            animation: timerPulse 1s infinite;
+            margin-top: 10px;
+        }
+        
+        @keyframes timerPulse {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.1); }
+        }
+        
+        /* САЛЮТ */
+        .firework {
+            position: fixed;
+            pointer-events: none;
+            z-index: 15;
+        }
+        
+        .particle {
+            position: absolute;
+            width: 6px;
+            height: 6px;
+            border-radius: 50%;
+            animation: explode 1.5s ease-out forwards;
+        }
+        
+        @keyframes explode {
+            0% {
+                transform: translate(0, 0) scale(1);
+                opacity: 1;
+            }
+            100% {
+                transform: translate(var(--x), var(--y)) scale(0);
+                opacity: 0;
+            }
+        }
+        
+        /* ФИНАЛЬНАЯ НАДПИСЬ */
+        .final-screen {
+            position: relative;
+            z-index: 20;
+            display: none;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+        }
+        
+        .final-screen.show {
+            display: flex;
+        }
+        
+        .final-emoji {
+            font-size: 80px;
+            animation: floatEmoji 2s infinite;
+        }
+        
+        @keyframes floatEmoji {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-20px); }
+        }
+        
+        .sponsor-text {
+            font-size: 30px;
+            color: #d81b60;
+            margin-top: 30px;
+            font-style: italic;
+            animation: fadeInUp 1s ease-out;
+        }
+        
+        @keyframes fadeInUp {
+            from { opacity: 0; transform: translateY(30px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        
+        .back-btn {
+            position: fixed;
+            bottom: 30px;
+            left: 50%;
+            transform: translateX(-50%);
+            background: white;
+            border: 2px solid #f8bbd0;
+            border-radius: 30px;
+            padding: 15px 30px;
+            font-size: 18px;
+            color: #d81b60;
+            cursor: pointer;
+            z-index: 20;
+            font-family: 'Georgia', serif;
+            transition: all 0.3s;
+        }
+        
+        .back-btn:hover {
+            background: #fce4ec;
+            transform: translateX(-50%) scale(1.05);
+        }
+    </style>
+</head>
+<body>
+
+<div class="sparkles" id="sparkles"></div>
+
+<!-- Начальный экран -->
+<div class="content" id="mainScreen">
+    <div class="magic-text">🎀 Волшебство! 🎀</div>
+    <div class="phrase">
+        ✨ Закрой глаза ✨<br>
+        и скажи:<br>
+        <strong>"Подарки"</strong>
+    </div>
+    <div class="timer" id="timer">15</div>
+</div>
+
+<!-- Финальный экран (скрыт) -->
+<div class="final-screen" id="finalScreen">
+    <div class="final-emoji">🎉</div>
+    <p class="sponsor-text">💖 Сайт спонсирован твоими любимыми внуками 💖</p>
+</div>
+
+<button class="back-btn" onclick="goBack()">⬅️ Вернуться к открытке</button>
+
+<script>
+// Блёстки
+(function(){
+    const container = document.getElementById('sparkles');
+    for(let i=0; i<50; i++){
+        const s = document.createElement('div');
+        s.className = 'sparkle';
+        s.style.left = Math.random()*100 + '%';
+        s.style.top = Math.random()*100 + '%';
+        s.style.animationDelay = Math.random()*3 + 's';
+        s.style.width = Math.random()*8+4 + 'px';
+        s.style.height = s.style.width;
+        container.appendChild(s);
+    }
+})();
+
+let timeLeft = 15;
+const timerEl = document.getElementById('timer');
+let timerInterval;
+let surpriseShown = false;
+
+function startTimer() {
+    timerInterval = setInterval(() => {
+        timeLeft--;
+        timerEl.textContent = timeLeft;
+        if (timeLeft <= 0) {
+            clearInterval(timerInterval);
+            showSurprise();
+        }
+    }, 1000);
+}
+
+// Салют
+function launchFirework(x, y) {
+    const colors = ['#f8bbd0', '#f48fb1', '#f06292', '#e91e63', '#d81b60', '#ff80ab', '#ff4081', '#fce4ec'];
+    const particleCount = 30;
+    for (let i = 0; i < particleCount; i++) {
+        const particle = document.createElement('div');
+        particle.className = 'particle';
+        particle.style.background = colors[Math.floor(Math.random() * colors.length)];
+        const angle = (Math.PI * 2 * i) / particleCount;
+        const distance = 50 + Math.random() * 100;
+        particle.style.setProperty('--x', Math.cos(angle) * distance + 'px');
+        particle.style.setProperty('--y', Math.sin(angle) * distance + 'px');
+        const fw = document.createElement('div');
+        fw.className = 'firework';
+        fw.style.left = x + 'px';
+        fw.style.top = y + 'px';
+        fw.appendChild(particle);
+        document.body.appendChild(fw);
+        setTimeout(() => fw.remove(), 1500);
+    }
+}
+
+function startFireworks() {
+    for (let i = 0; i < 10; i++) {
+        setTimeout(() => {
+            launchFirework(Math.random() * window.innerWidth, Math.random() * window.innerHeight * 0.6);
+        }, i * 300);
+    }
+    setInterval(() => {
+        launchFirework(Math.random() * window.innerWidth, Math.random() * window.innerHeight * 0.5);
+    }, 2500);
+}
+
+function showSurprise() {
+    if (surpriseShown) return;
+    surpriseShown = true;
+    clearInterval(timerInterval);
+    
+    // Прячем начальный экран
+    document.getElementById('mainScreen').classList.add('hidden');
+    
+    // Запускаем салют
+    startFireworks();
+    
+    // Показываем финальный экран
+    setTimeout(() => {
+        document.getElementById('finalScreen').classList.add('show');
+    }, 500);
+}
+
+function goBack(){
+    window.location.href = 'index.html';
+}
+
+// Распознавание речи
+if ('webkitSpeechRecognition' in window || 'SpeechRecognition' in window) {
+    const SpeechRecognition = window.SpeechRecognition || window.webkitSpeechRecognition;
+    const recognition = new SpeechRecognition();
+    recognition.lang = 'ru-RU';
+    recognition.continuous = true;
+    recognition.interimResults = false;
+    recognition.onresult = function(event) {
+        const text = event.results[event.results.length - 1][0].transcript.toLowerCase();
+        if (text.includes('подарки') || text.includes('подарок')) {
+            showSurprise();
+        }
+    };
+    recognition.start();
+}
+
+startTimer();
+</script>
+
+</body>
+</html>
